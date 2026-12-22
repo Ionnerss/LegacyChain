@@ -125,6 +125,8 @@ LegacyChain is currently a **single-process, account/balance-replay blockchain**
 
 ## Architecture
 
+<img width="4832" height="584" alt="image" src="https://github.com/user-attachments/assets/1e17ac64-a890-4837-86ac-f93335fd36b8" />
+
 At a high level, the transaction lifecycle is:
 
 ```text
@@ -175,6 +177,8 @@ Validated Blockchain
 ```
 
 The important design principle is that deserialization does **not** bypass ledger rules. Restored blocks are reconstructed, the confirmed chain is validated, and restored pending transactions are passed back through normal mempool submission rules.
+
+<img width="3104" height="824" alt="image" src="https://github.com/user-attachments/assets/1ca70ece-b10d-4b69-92ea-7f8a9bd2e278" />
 
 ---
 
@@ -375,6 +379,8 @@ create transaction
 
 ### Submission validation
 
+<img width="3512" height="832" alt="image" src="https://github.com/user-attachments/assets/bd77827c-285f-4d1e-b7d3-2143f0c6b49e" />
+
 `Blockchain.submitTransaction(...)` rejects:
 
 - `null` transactions;
@@ -407,6 +413,8 @@ The second transaction can be valid because Bob's incoming funds appear earlier 
 The reverse order would not be valid because Bob would try to spend before the incoming pending transfer exists.
 
 ### Mining
+
+<img width="4472" height="224" alt="image" src="https://github.com/user-attachments/assets/102be183-8d4f-4282-b9e7-9b128b41b879" />
 
 `minePendingTransactions(miner)` currently:
 
@@ -511,6 +519,9 @@ parent = SHA256(leftHash + rightHash)
 
 The final node is duplicated before computing its parent.
 
+<img width="2000" height="992" alt="image" src="https://github.com/user-attachments/assets/1fc6f3f6-f3d0-4e35-9b5f-ead978968373" />
+
+
 LegacyChain also implements Merkle inclusion proof generation and verification using sibling hashes plus left/right position metadata.
 
 At the current API boundary, `calculateMerkleRoot(...)` is public, while proof generation/verification helpers remain package-level implementation APIs used by the Merkle package/tests.
@@ -522,6 +533,8 @@ At the current API boundary, `calculateMerkleRoot(...)` is public, while proof g
 `Blockchain.isValid()` does substantially more than verify that hashes point to each other.
 
 The chain is replayed from Genesis forward.
+
+<img width="3200" height="656" alt="image" src="https://github.com/user-attachments/assets/6fd8a399-ea29-477b-9bfd-d4b85fb61e49" />
 
 ### Genesis validation
 
@@ -570,6 +583,8 @@ This replay model is important for persistence: a loaded chain must pass the sam
 ## Persistence
 
 Persistence is implemented as a layered conversion pipeline rather than serializing mutable domain objects directly.
+
+<img width="2912" height="600" alt="image" src="https://github.com/user-attachments/assets/a6512158-1e7b-40d6-815f-f37871c72afd" />
 
 ### Snapshot records
 
