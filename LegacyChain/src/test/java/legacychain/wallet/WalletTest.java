@@ -79,4 +79,6 @@ public class WalletTest {
 
         assertEquals(w.getAddress(), AddressUtil.deriveAddress(pk));
     }
+
+    
 }
