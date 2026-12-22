@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import legacychain.crypto.SignatureUtil;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.security.PublicKey;
+
 public class WalletTest {
     @Test
     void testWalletCreation() {
@@ -68,5 +70,13 @@ public class WalletTest {
             Wallet w = new Wallet();
             w.createTransaction(w.getPublicKey(), 10, 0);
         });
+    }
+
+    @Test
+    void testWalletAddressMatchesDerivedPublicKey() {
+        Wallet w = new Wallet();
+        PublicKey pk = w.getPublicKey();
+
+        assertEquals(w.getAddress(), AddressUtil.deriveAddress(pk));
     }
 }

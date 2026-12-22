@@ -30,6 +30,8 @@ public class Wallet {
 
     public PublicKey getPublicKey() { return this.publicKey; }
 
+    public String getAddress() { return AddressUtil.deriveAddress(publicKey); }
+
     public byte[] sign(String data) {
         try {
             Signature signature = Signature.getInstance("Ed25519");

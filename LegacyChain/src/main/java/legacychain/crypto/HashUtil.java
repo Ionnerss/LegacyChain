@@ -27,4 +27,26 @@ public class HashUtil {
         }
         return sb.toString();
     }
+
+    public static String sha256(byte[] input) {
+        if (input == null) throw new IllegalArgumentException("Invalid input.");
+
+        StringBuilder sb = new StringBuilder();
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+
+            byte[] digested = md.digest(input);
+            for (byte b : digested) {
+                int i = b & 255;
+
+                String hex = Integer.toHexString(i);
+                if (i < 16) hex = 0 + hex;
+
+                sb.append(hex);
+            }
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException();
+        }
+        return sb.toString();
+    }
 }
